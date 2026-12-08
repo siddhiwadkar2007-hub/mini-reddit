@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniReddit - Social Media Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="nav-brand" id="brand-home-btn">
+                <span class="brand-dot">r/</span>
+                <span>MiniReddit</span>
+            </div>
+            <button id="nav-back-btn" class="btn btn-sm" title="Go Back using LIFO Navigation Stack" disabled>
+                &larr; Back
+            </button>
+        </div>
+
+        <!-- Search Bar -->
+        <form class="nav-search" id="hashtag-search-form">
+            <input type="text" id="hashtag-search-input" placeholder="Search hashtags or posts (e.g. #AI, #Cricket)">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <div class="nav-actions">
+            <button id="open-create-post-btn" class="btn btn-primary">+ Create Post</button>
+            <button id="top-notif-btn" class="btn">Inbox (<span id="top-notif-count">0</span>)</button>
+            <span class="user-badge" id="nav-username">u/User</span>
+            <a href="admin.html" id="admin-link-btn" class="btn btn-secondary" style="display: none;">Admin Panel</a>
+            <button id="logout-btn" class="btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Main 3-Column Reddit Layout -->
+    <div class="page-container">
+        <!-- Left Sidebar: Navigation & Joined Communities -->
+        <aside class="left-sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-heading">Navigation</div>
+                <nav class="side-nav">
+                    <button class="side-nav-btn active" data-view="home">Home Feed</button>
+                    <button class="side-nav-btn" data-view="my-feed">My Communities Feed</button>
+                    <button class="side-nav-btn" data-view="communities">Browse Communities</button>
+                    <button class="side-nav-btn" data-view="notifications">
+                        <span>Messages &amp; Inbox</span>
+                        <span class="count-pill" id="side-notif-count">0</span>
+                    </button>
+                    <button class="side-nav-btn" data-view="spaces">Live Spaces</button>
+                    <button class="side-nav-btn" data-view="history">
+                        <span>History</span>
+                        <span class="count-pill" id="side-stack-count">0</span>
+                    </button>
+                </nav>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-heading">Your Communities</div>
+                <div id="joined-communities-sidebar" class="quick-community-list">
+                    <span style="font-size: 12px; color: #777;">Loading...</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Main Content Area -->
+        <main class="main-feed">
+            <div id="main-alert" class="alert-bar"></div>
+
+            <!-- VIEW 1: HOME FEED / COMMUNITY / SEARCH FEED (MAX-HEAP) -->
+            <section id="view-home" class="view-section active">
+                <div class="section-header-box">
+                    <div>
+                        <h2 id="feed-heading">Home Feed</h2>
+                        <p id="feed-subheading" style="font-size: 12px; color: #666;">New feed: Showing newest posts first</p>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <div class="feed-sort-group" id="feed-sort-group">
+                            <button id="sort-new-btn" class="btn btn-sm btn-primary" data-sort="new">New</button>
+                            <button id="sort-popular-btn" class="btn btn-sm" data-sort="popular">Popular</button>
+                        </div>
+                        <button id="reset-feed-btn" class="btn btn-sm" style="display: none;">Show All Posts</button>
+                        <button id="feed-create-post-btn" class="btn btn-primary btn-sm">+ New Post</button>
+                    </div>
+                </div>
+
+                <div id="posts-container">
+                    <div class="card">Loading posts...</div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: COMMUNITIES (GRAPH - ADJACENCY LIST) -->
+            <section id="view-communities" class="view-section">
+                <div class="section-header-box">
+                    <div>
+                        <h2>Communities</h2>
+                        <p style="font-size: 12px; color: #666;">User and community relationships managed with a Graph (Adjacency List)</p>
+                    </div>
+                </div>
+                <div id="communities-container">
+                    <div class="card">Loading communities...</div>
+                </div>
+
+                <div class="card" style="margin-top: 14px;">
+                    <h3 style="font-size: 15px; margin-bottom: 6px;">Community Relationship Graph (Adjacency List)</h3>
+                    <p style="font-size: 12px; color: #666; margin-bottom: 8px;">Shows live connections between users and communities:</p>
+                    <pre id="graph-adjacency-view" style="background:#f8f9fa; border:1px solid #dddddd; padding:10px; border-radius:4px; font-size:12px; overflow-x:auto;">Loading graph...</pre>
+                </div>
+            </section>
+
+            <!-- VIEW 3: MESSAGES & NOTIFICATIONS (QUEUE - FIFO) -->
+            <section id="view-notifications" class="view-section">
+                <div class="section-header-box">
+                    <div>
+                        <h2>Messages &amp; Notifications</h2>
+                        <p style="font-size: 12px; color: #666;">Processed in arrival order using a FIFO Queue (oldest item at FRONT)</p>
+                    </div>
+                    <button id="process-next-notif-btn" class="btn btn-primary btn-sm">Process Next (FIFO Dequeue)</button>
+                </div>
+
+                <!-- Send Message Form (Enqueue to FIFO Queue) -->
+                <div class="card">
+                    <h3 style="font-size: 15px; margin-bottom: 10px;">Send a Message</h3>
+                    <form id="send-message-form" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <select id="msg-recipient-select" class="form-control" style="max-width: 180px;" required></select>
+                        <input type="text" id="msg-text-input" class="form-control" style="flex: 1; min-width: 200px;" required placeholder="Write a message to enqueue...">
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+
+                <div id="notifications-container">
+                    <div class="card">Loading inbox...</div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: SPACES / LIVE DISCUSSION -->
+            <section id="view-spaces" class="view-section">
+                <div class="section-header-box">
+                    <div>
+                        <h2>Spaces (Live Discussion Rooms)</h2>
+                        <p style="font-size: 12px; color: #666;">Join a live room to discuss topics with other members</p>
+                    </div>
+                </div>
+                <div id="spaces-container">
+                    <div class="card">Loading Spaces...</div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: NAVIGATION & ACTION HISTORY (STACK - LIFO) -->
+            <section id="view-history" class="view-section">
+                <div class="section-header-box">
+                    <div>
+                        <h2>Navigation &amp; Action History</h2>
+                        <p style="font-size: 12px; color: #666;">Maintained using a LIFO Stack (most recent action at TOP)</p>
+                    </div>
+                    <button id="history-back-btn" class="btn btn-primary btn-sm">&larr; Back / Pop Top State</button>
+                </div>
+                <div class="card">
+                    <div id="history-stack-list">
+                        <span style="font-size: 12px; color: #777;">No navigation history yet.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar: Top-K Recommendations (Max-Heap), Trending Hashtags & Suggestions -->
+        <aside class="right-sidebar">
+            <div class="sidebar-card">
+                <div class="sidebar-heading">Recommended Posts (Top-3 Max-Heap)</div>
+                <div id="recommended-posts-list">
+                    <span style="font-size: 12px; color: #777;">Loading recommendations...</span>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-heading">Trending Hashtags</div>
+                <div id="trending-hashtags-list">
+                    <span style="font-size: 12px; color: #777;">Loading hashtags...</span>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-heading">Suggested Communities</div>
+                <div id="suggested-communities-list">
+                    <span style="font-size: 12px; color: #777;">Loading suggestions...</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div id="create-post-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Create a New Post</h3>
+                <button id="close-post-modal-btn" class="btn btn-sm">&times; Close</button>
+            </div>
+
+            <form id="create-post-form">
+                <div class="form-group">
+                    <label for="post-community-select">Select Community</label>
+                    <select id="post-community-select" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="post-title-input">Post Title</label>
+                    <input type="text" id="post-title-input" class="form-control" required placeholder="Write a clear post title">
+                </div>
+                <div class="form-group">
+                    <label for="post-desc-input">Post Description</label>
+                    <textarea id="post-desc-input" class="form-control" rows="4" required placeholder="Share your thoughts... (Tip: use @username to mention someone!)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="post-hashtags-input">Hashtags</label>
+                    <input type="text" id="post-hashtags-input" class="form-control" placeholder="e.g. #AI #Programming #College">
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" id="cancel-post-modal-btn" class="btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Publish Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Paper-Aligned Custom Data Structures + Main Frontend Script -->
+    <script src="js/graph.js"></script>
+    <script src="js/maxHeap.js"></script>
+    <script src="js/queue.js"></script>
+    <script src="js/stack.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

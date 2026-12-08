@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mini Reddit</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand" onclick="window.location.href='login.html'">
+            <span class="brand-dot">r/</span>
+            <span>MiniReddit</span>
+        </div>
+        <div class="nav-actions">
+            <a href="register.html" class="btn">Create Account</a>
+            <a href="admin.html" class="btn btn-secondary">Admin Panel</a>
+        </div>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="brand-dot" style="margin: 0 auto;">r/</span>
+                <h1>Log in to MiniReddit</h1>
+                <p>Join communities, discuss posts, and explore live Spaces</p>
+            </div>
+
+            <div id="login-alert" class="alert-bar"></div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-identifier">Username or Email</label>
+                    <input type="text" id="login-identifier" class="form-control" required placeholder="e.g. siddhi">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+
+            <p style="margin-top: 14px; text-align: center; font-size: 13px;">
+                New to MiniReddit? <a href="register.html">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Redirect if already logged in
+        if (localStorage.getItem('mini_reddit_token')) {
+            window.location.href = 'index.html';
+        }
+
+        const loginForm = document.getElementById('login-form');
+        const loginAlert = document.getElementById('login-alert');
+
+        function showAlert(msg, type) {
+            loginAlert.textContent = msg;
+            loginAlert.className = 'alert-bar show ' + type;
+        }
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const identifier = document.getElementById('login-identifier').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ identifier, password })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    showAlert(data.error || 'Login failed.', 'error');
+                    return;
+                }
+
+                localStorage.setItem('mini_reddit_token', data.token);
+                localStorage.setItem('mini_reddit_user', JSON.stringify(data.user));
+                window.location.href = 'index.html';
+            } catch (err) {
+                showAlert('Unable to connect to server.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

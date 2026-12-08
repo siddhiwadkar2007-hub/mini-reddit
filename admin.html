@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - MiniReddit</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="navbar">
+        <div class="nav-brand" onclick="window.location.href='index.html'">
+            <span class="brand-dot">r/</span>
+            <span>MiniReddit Admin Panel</span>
+        </div>
+        <div class="nav-actions">
+            <a href="index.html" class="btn">Go to User Platform</a>
+            <span id="admin-user-badge" class="user-badge" style="display: none;">Admin</span>
+            <button id="admin-logout-btn" class="btn btn-danger" style="display: none;">Logout</button>
+        </div>
+    </header>
+
+    <!-- Admin Login View (shown when not logged in as admin) -->
+    <div id="admin-login-section" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="brand-dot" style="margin: 0 auto;">A</span>
+                <h1>Admin Login</h1>
+                <p>Protected access for platform administrators only</p>
+            </div>
+
+            <div id="admin-login-alert" class="alert-bar"></div>
+
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-identifier">Admin Username or Email</label>
+                    <input type="text" id="admin-identifier" class="form-control" required placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" class="form-control" required placeholder="Enter admin password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Workspace (shown when authenticated as admin) -->
+    <div id="admin-workspace" class="admin-container" style="display: none;">
+        <div id="admin-alert" class="alert-bar"></div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs">
+            <button class="btn btn-primary admin-tab-btn" data-tab="dashboard">Dashboard</button>
+            <button class="btn admin-tab-btn" data-tab="users">User Management</button>
+            <button class="btn admin-tab-btn" data-tab="posts">Post Management (Max-Heap)</button>
+            <button class="btn admin-tab-btn" data-tab="communities">Community Management (Graph)</button>
+            <button class="btn admin-tab-btn" data-tab="notifications">Messages &amp; Notifications (Queue)</button>
+            <button class="btn admin-tab-btn" data-tab="spaces">Spaces Management</button>
+            <button class="btn admin-tab-btn" data-tab="ds-overview">Data Structure Overview</button>
+        </div>
+
+        <!-- 1. DASHBOARD TAB -->
+        <section id="tab-dashboard" class="view-section active">
+            <div class="stats-grid" id="admin-stats-grid">
+                <div class="stat-card"><div class="stat-value" id="stat-users">0</div><div class="stat-label">Registered Users</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-posts">0</div><div class="stat-label">Total Posts</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-communities">0</div><div class="stat-label">Communities</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-comments">0</div><div class="stat-label">Comments</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-notifications">0</div><div class="stat-label">Notifications</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-spaces">0</div><div class="stat-label">Spaces</div></div>
+                <div class="stat-card"><div class="stat-value" id="stat-participants">0</div><div class="stat-label">Space Participants</div></div>
+            </div>
+
+            <div class="ds-info-grid">
+                <div class="card">
+                    <h3 style="margin-bottom: 10px;">Recent Posts</h3>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Community</th></tr></thead>
+                            <tbody id="recent-posts-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 10px;">Recent Registered Users</h3>
+                    <div class="table-scroll">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th></tr></thead>
+                            <tbody id="recent-users-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. USER MANAGEMENT TAB -->
+        <section id="tab-users" class="view-section">
+            <div class="section-header-box">
+                <h2>User Management</h2>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="admin-user-search" class="form-control" style="width: 240px;" placeholder="Search username or email...">
+                    <button id="admin-user-search-btn" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+            <div class="card table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Posts / Comments</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-users-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. POST MANAGEMENT TAB (MAX-HEAP) -->
+        <section id="tab-posts" class="view-section">
+            <div class="section-header-box">
+                <h2>Post Management (Max-Heap Priority Order)</h2>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="admin-post-search" class="form-control" style="width: 240px;" placeholder="Search post title, user, #tag...">
+                    <button id="admin-post-search-btn" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+            <div class="card table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Community</th>
+                            <th>Priority (Likes + Comments)</th>
+                            <th>Likes / Comments</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-posts-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 4. COMMUNITY MANAGEMENT TAB (GRAPH) -->
+        <section id="tab-communities" class="view-section">
+            <div class="card">
+                <h3 style="margin-bottom: 10px;" id="comm-form-heading">Create New Community</h3>
+                <form id="admin-community-form" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="hidden" id="edit-comm-id">
+                    <input type="text" id="admin-comm-name" class="form-control" style="flex: 1; min-width: 180px;" required placeholder="e.g. r/science">
+                    <input type="text" id="admin-comm-desc" class="form-control" style="flex: 2; min-width: 240px;" required placeholder="Community description">
+                    <button type="submit" class="btn btn-primary" id="admin-comm-submit-btn">Create Community</button>
+                    <button type="button" class="btn" id="admin-comm-cancel-btn" style="display: none;">Cancel Edit</button>
+                </form>
+            </div>
+            <div class="card table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Members (Graph Degree) / Posts</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-communities-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. NOTIFICATION MANAGEMENT TAB (FIFO QUEUE) -->
+        <section id="tab-notifications" class="view-section">
+            <div class="section-header-box">
+                <div>
+                    <h2>Messages &amp; Notifications (FIFO Queue Order)</h2>
+                    <p style="font-size: 12px; color: #666;">Oldest item at FRONT of Queue is processed/dequeued first in O(1) time</p>
+                </div>
+                <button id="admin-dequeue-notif-btn" class="btn btn-primary btn-sm">Dequeue Oldest (FIFO)</button>
+            </div>
+            <div class="card table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Queue Position</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Read Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-notifications-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. SPACES MANAGEMENT TAB -->
+        <section id="tab-spaces" class="view-section">
+            <div class="card">
+                <h3 style="margin-bottom: 10px;" id="space-form-heading">Create New Live Space</h3>
+                <form id="admin-space-form" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="hidden" id="edit-space-id">
+                    <input type="text" id="admin-space-name" class="form-control" style="flex: 1; min-width: 180px;" required placeholder="Space Name">
+                    <input type="text" id="admin-space-host" class="form-control" style="flex: 1; min-width: 140px;" required placeholder="Host Username">
+                    <input type="text" id="admin-space-desc" class="form-control" style="flex: 2; min-width: 220px;" required placeholder="Space Description">
+                    <button type="submit" class="btn btn-primary" id="admin-space-submit-btn">Create Space</button>
+                    <button type="button" class="btn" id="admin-space-cancel-btn" style="display: none;">Cancel Edit</button>
+                </form>
+            </div>
+            <div id="admin-spaces-list"></div>
+        </section>
+
+        <!-- 7. DATA STRUCTURE OVERVIEW TAB (TECHNICAL PAPER MAPPINGS) -->
+        <section id="tab-ds-overview" class="view-section">
+            <div class="section-header-box">
+                <div>
+                    <h2>Data Structure Overview (Technical Paper Mappings)</h2>
+                    <p style="font-size: 12px; color: #666;">"Data Structure Analysis of Reddit: Mapping Social Media Features to Efficient Data Structures"</p>
+                </div>
+            </div>
+
+            <div class="ds-info-grid">
+                <div class="card">
+                    <h3>1. Graph (Adjacency List) — User &amp; Community Relationships</h3>
+                    <p style="font-size: 12px; color: #555; margin: 6px 0;">File: <code>js/graph.js</code></p>
+                    <p style="font-size: 13px;">Represents users and communities as vertices, and community memberships as undirected edges in an adjacency list.</p>
+                    <ul style="margin: 8px 0 0 18px; font-size: 13px;">
+                        <li>Search / connection check: <strong>O(V + E) worst case</strong></li>
+                        <li>Space Complexity: <strong>O(V + E)</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>2. Max-Heap / Priority Queue — Home Feed &amp; Post Recommendations</h3>
+                    <p style="font-size: 12px; color: #555; margin: 6px 0;">File: <code>js/maxHeap.js</code></p>
+                    <p style="font-size: 13px;">Ranks posts using <strong>Priority = Total Likes + Total Comments</strong> and extracts Top-K recommendations efficiently.</p>
+                    <ul style="margin: 8px 0 0 18px; font-size: 13px;">
+                        <li>Extract Top-K posts: <strong>O(K log n)</strong></li>
+                        <li>Insert / Extract Max: <strong>O(log n)</strong> &bull; Peek: <strong>O(1)</strong></li>
+                        <li>Space Complexity: <strong>O(n)</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>3. Queue (FIFO) — Messages &amp; Notifications</h3>
+                    <p style="font-size: 12px; color: #555; margin: 6px 0;">File: <code>js/queue.js</code></p>
+                    <p style="font-size: 13px;">Processes incoming messages and alerts strictly in arrival order (First-In, First-Out) using a front-index pointer.</p>
+                    <ul style="margin: 8px 0 0 18px; font-size: 13px;">
+                        <li>Enqueue / Dequeue: <strong>O(1)</strong></li>
+                        <li>Space Complexity: <strong>O(m)</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>4. Stack (LIFO) — Navigation &amp; Action History</h3>
+                    <p style="font-size: 12px; color: #555; margin: 6px 0;">File: <code>js/stack.js</code></p>
+                    <p style="font-size: 13px;">Maintains user navigation breadcrumbs and recent actions so Back / Undo operations revert in reverse order.</p>
+                    <ul style="margin: 8px 0 0 18px; font-size: 13px;">
+                        <li>Push / Pop: <strong>O(1)</strong></li>
+                        <li>Space Complexity: <strong>O(s)</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 16px;">
+                <h3 style="margin-bottom: 8px;">Live Server Data Structure State</h3>
+                <div id="live-ds-snapshot" style="font-size: 13px; color: #333;">Loading live state...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Simple Details Modal -->
+    <div id="admin-detail-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="detail-modal-title">Details</h3>
+                <button id="close-detail-modal" class="btn btn-sm">&times; Close</button>
+            </div>
+            <div id="detail-modal-body" style="max-height: 400px; overflow-y: auto; font-size: 13px;"></div>
+        </div>
+    </div>
+
+    <!-- Paper-Aligned Custom Data Structures + Admin Script -->
+    <script src="js/graph.js"></script>
+    <script src="js/maxHeap.js"></script>
+    <script src="js/queue.js"></script>
+    <script src="js/stack.js"></script>
+    <script src="admin/admin.js"></script>
+</body>
+</html>

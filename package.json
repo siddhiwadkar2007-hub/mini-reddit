@@ -1,0 +1,13 @@
+{
+  "name": "mini-reddit",
+  "version": "1.0.0",
+  "description": "Mini Reddit - A Social Media Platform with Four Custom Data Structures and Admin Panel",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "sqlite3": "^6.0.1"
+  }
+}

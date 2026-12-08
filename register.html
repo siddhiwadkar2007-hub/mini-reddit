@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Mini Reddit</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-brand" onclick="window.location.href='login.html'">
+            <span class="brand-dot">r/</span>
+            <span>MiniReddit</span>
+        </div>
+        <div class="nav-actions">
+            <a href="login.html" class="btn">Log In</a>
+        </div>
+    </header>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="brand-dot" style="margin: 0 auto;">r/</span>
+                <h1>Create Your Account</h1>
+                <p>Sign up to post, vote, comment, and join Spaces</p>
+            </div>
+
+            <div id="register-alert" class="alert-bar"></div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="form-control" required minlength="3" placeholder="e.g. siddhi_22">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" class="form-control" required placeholder="e.g. siddhi@college.edu">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-control" required minlength="4" placeholder="Minimum 4 characters">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+
+            <p style="margin-top: 14px; text-align: center; font-size: 13px;">
+                Already have an account? <a href="login.html">Log in here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById('register-form');
+        const registerAlert = document.getElementById('register-alert');
+
+        function showAlert(msg, type) {
+            registerAlert.textContent = msg;
+            registerAlert.className = 'alert-bar show ' + type;
+        }
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    showAlert(data.error || 'Registration failed.', 'error');
+                    return;
+                }
+
+                localStorage.setItem('mini_reddit_token', data.token);
+                localStorage.setItem('mini_reddit_user', JSON.stringify(data.user));
+                window.location.href = 'index.html';
+            } catch (err) {
+                showAlert('Unable to connect to server.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

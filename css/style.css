@@ -1,0 +1,835 @@
+/* ==============================================================
+   MINI-REDDIT - CLEAN LIGHT THEME STYLESHEET
+   Simple, student-developed Reddit-inspired layout
+   ============================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f7;
+    color: #1c1c1c;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+a {
+    color: #ff4500;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================================================
+   TOP NAVIGATION BAR
+   ============================================================== */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #dddddd;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #1c1c1c;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.brand-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background-color: #ff4500;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nav-search {
+    flex: 1;
+    max-width: 460px;
+    display: flex;
+    gap: 6px;
+}
+
+.nav-search input {
+    flex: 1;
+    padding: 7px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: #f8f9fa;
+}
+
+.nav-search input:focus {
+    outline: none;
+    border-color: #ff4500;
+    background-color: #ffffff;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.user-badge {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333333;
+    background-color: #f1f3f5;
+    padding: 5px 10px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+}
+
+/* ==============================================================
+   BUTTONS
+   ============================================================== */
+.btn {
+    padding: 7px 13px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #333333;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #f1f3f5;
+}
+
+.btn-primary {
+    background-color: #ff4500;
+    border-color: #ff4500;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background-color: #d93a00;
+}
+
+.btn-secondary {
+    background-color: #e9ecef;
+    border-color: #cccccc;
+    color: #222222;
+}
+
+.btn-secondary:hover {
+    background-color: #dee2e6;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #b52a37;
+}
+
+.btn-sm {
+    padding: 4px 9px;
+    font-size: 12px;
+}
+
+/* ==============================================================
+   THREE-COLUMN MAIN LAYOUT
+   ============================================================== */
+.page-container {
+    max-width: 1240px;
+    margin: 18px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 230px 1fr 270px;
+    gap: 18px;
+    align-items: start;
+}
+
+.sidebar-card,
+.card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.sidebar-heading {
+    font-size: 12px;
+    font-weight: bold;
+    color: #666666;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Left Navigation Links */
+.side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.side-nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 10px;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: #333333;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.side-nav-btn:hover {
+    background-color: #f1f3f5;
+}
+
+.side-nav-btn.active {
+    background-color: #fff0eb;
+    color: #ff4500;
+    font-weight: bold;
+    border-left: 3px solid #ff4500;
+}
+
+.count-pill {
+    background-color: #ff4500;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.quick-community-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.quick-comm-item {
+    font-size: 13px;
+    color: #333333;
+    padding: 5px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border: 1px solid #eeeeee;
+}
+
+.quick-comm-item:hover {
+    border-color: #ff4500;
+    color: #ff4500;
+}
+
+/* ==============================================================
+   POST CARDS (REDDIT-STYLE)
+   ============================================================== */
+.view-section {
+    display: none;
+}
+
+.view-section.active {
+    display: block;
+}
+
+.section-header-box {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.section-header-box h2 {
+    font-size: 18px;
+    color: #1c1c1c;
+}
+
+.post-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: flex;
+}
+
+.vote-column {
+    width: 52px;
+    background-color: #f8f9fa;
+    border-right: 1px solid #eeeeee;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-radius: 6px 0 0 6px;
+}
+
+.vote-btn {
+    border: 1px solid #dddddd;
+    background-color: #ffffff;
+    color: #555555;
+    width: 28px;
+    height: 26px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.vote-btn.up:hover {
+    border-color: #ff4500;
+    color: #ff4500;
+}
+
+.vote-btn.down:hover {
+    border-color: #0079d3;
+    color: #0079d3;
+}
+
+.vote-score {
+    font-weight: bold;
+    font-size: 13px;
+    color: #1c1c1c;
+}
+
+.post-content-col {
+    flex: 1;
+    padding: 12px 16px;
+}
+
+.post-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #666666;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.avatar-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ff4500;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.community-link {
+    font-weight: bold;
+    color: #1c1c1c;
+    cursor: pointer;
+}
+
+.community-link:hover {
+    color: #ff4500;
+    text-decoration: underline;
+}
+
+.post-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #1c1c1c;
+    margin-bottom: 6px;
+}
+
+.post-description {
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 10px;
+    white-space: pre-line;
+}
+
+.hashtag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.hashtag-pill {
+    background-color: #f1f3f5;
+    color: #0079d3;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.hashtag-pill:hover {
+    background-color: #e3effa;
+}
+
+.post-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.feed-sort-group {
+    display: inline-flex;
+    gap: 4px;
+    background-color: #f1f3f5;
+    padding: 3px;
+    border-radius: 4px;
+    border: 1px solid #dddddd;
+}
+
+.post-priority-tag {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: bold;
+    color: #ff4500;
+    background-color: #fff0eb;
+    border: 1px solid #ffd5c7;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* Comments Drawer */
+.comments-box {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #dddddd;
+    display: none;
+}
+
+.comments-box.open {
+    display: block;
+}
+
+.comment-item {
+    background-color: #f8f9fa;
+    border: 1px solid #e6e6e6;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.comment-author {
+    font-weight: bold;
+    color: #333333;
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.comment-form input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* ==============================================================
+   FORMS & CREATE POST
+   ============================================================== */
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #333333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #ff4500;
+}
+
+/* ==============================================================
+   COMMUNITIES, NOTIFICATIONS, SPACES CARDS
+   ============================================================== */
+.list-item-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.notif-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-left: 4px solid #cccccc;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.notif-card.priority-3 {
+    border-left-color: #dc3545;
+}
+
+.notif-card.priority-2 {
+    border-left-color: #ff4500;
+}
+
+.notif-card.priority-1 {
+    border-left-color: #0079d3;
+}
+
+.notif-card.read {
+    opacity: 0.7;
+    background-color: #f8f9fa;
+}
+
+.priority-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.priority-badge.p3 {
+    background-color: #fde8ea;
+    color: #b52a37;
+}
+
+.priority-badge.p2 {
+    background-color: #fff0eb;
+    color: #d93a00;
+}
+
+.priority-badge.p1 {
+    background-color: #e7f3fe;
+    color: #005ea6;
+}
+
+.participant-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.participant-chip {
+    background-color: #f1f3f5;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 12px;
+}
+
+/* ==============================================================
+   RIGHT SIDEBAR ITEMS
+   ============================================================== */
+.trending-tag-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 4px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.trending-tag-row:hover {
+    background-color: #f8f9fa;
+    color: #ff4500;
+}
+
+.suggestion-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 8px;
+}
+
+/* ==============================================================
+   ALERT / TOAST MESSAGE
+   ============================================================== */
+.alert-bar {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    display: none;
+}
+
+.alert-bar.show {
+    display: block;
+}
+
+.alert-bar.success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.alert-bar.error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.alert-bar.info {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+/* ==============================================================
+   AUTH PAGES (LOGIN / REGISTER)
+   ============================================================== */
+.auth-wrapper {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 0 16px;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 24px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.auth-header h1 {
+    font-size: 22px;
+    color: #1c1c1c;
+    margin-top: 8px;
+}
+
+.auth-header p {
+    font-size: 13px;
+    color: #666666;
+}
+
+.demo-box {
+    margin-top: 16px;
+    padding: 10px 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #444444;
+    line-height: 1.6;
+}
+
+/* ==============================================================
+   ADMIN PANEL LAYOUT & TABLES
+   ============================================================== */
+.admin-container {
+    max-width: 1220px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: 3px solid #ff4500;
+    border-radius: 6px;
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1c1c1c;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666666;
+    margin-top: 4px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    font-size: 13px;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #dddddd;
+    padding: 9px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.data-table th {
+    background-color: #f1f3f5;
+    font-weight: bold;
+    color: #333333;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.ds-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+/* ==============================================================
+   MODAL (SIMPLE CREATE POST / EDIT DIALOG)
+   ============================================================== */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+}
+
+.modal-backdrop.open {
+    display: flex;
+}
+
+.modal-card {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    width: 100%;
+    max-width: 520px;
+    padding: 20px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* ==============================================================
+   RESPONSIVE DESIGN
+   ============================================================== */
+@media (max-width: 960px) {
+    .page-container {
+        grid-template-columns: 200px 1fr;
+    }
+    .right-sidebar {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 720px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+    .nav-search {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+    }
+    .page-container {
+        grid-template-columns: 1fr;
+    }
+}
